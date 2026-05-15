@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מפת דרכים להשקעה בנדל״ן — SimplyDoIt</title>
+<style>/* hebrew */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("a3ad0da4-0669-4fe0-a58d-f98e8cd7dfbd") format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+/* math */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("6cd97b5b-5a54-4e0e-b6b3-3f4c5672a133") format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-208E, U+2090-209C, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("edd5c402-3439-4d74-8395-210fe5b0e49e") format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AD, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F7FF, U+1F800-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FA89, U+1FA8F-1FAC6, U+1FACE-1FADC, U+1FADF-1FAE9, U+1FAF0-1FAF8, U+1FB00-1FBFF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("a6d96147-480b-432f-9ca3-561a3e90535f") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("752f9e3f-3a85-4208-bbac-6efaa981e342") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* hebrew */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("a3ad0da4-0669-4fe0-a58d-f98e8cd7dfbd") format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+/* math */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("6cd97b5b-5a54-4e0e-b6b3-3f4c5672a133") format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-208E, U+2090-209C, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("edd5c402-3439-4d74-8395-210fe5b0e49e") format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AD, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F7FF, U+1F800-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FA89, U+1FA8F-1FAC6, U+1FACE-1FADC, U+1FADF-1FAE9, U+1FAF0-1FAF8, U+1FB00-1FBFF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("a6d96147-480b-432f-9ca3-561a3e90535f") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("752f9e3f-3a85-4208-bbac-6efaa981e342") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* hebrew */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("a3ad0da4-0669-4fe0-a58d-f98e8cd7dfbd") format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+/* math */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("6cd97b5b-5a54-4e0e-b6b3-3f4c5672a133") format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-208E, U+2090-209C, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("edd5c402-3439-4d74-8395-210fe5b0e49e") format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AD, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F7FF, U+1F800-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FA89, U+1FA8F-1FAC6, U+1FACE-1FADC, U+1FADF-1FAE9, U+1FAF0-1FAF8, U+1FB00-1FBFF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("a6d96147-480b-432f-9ca3-561a3e90535f") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("752f9e3f-3a85-4208-bbac-6efaa981e342") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* hebrew */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("a3ad0da4-0669-4fe0-a58d-f98e8cd7dfbd") format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+/* math */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("6cd97b5b-5a54-4e0e-b6b3-3f4c5672a133") format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-208E, U+2090-209C, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("edd5c402-3439-4d74-8395-210fe5b0e49e") format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AD, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F7FF, U+1F800-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FA89, U+1FA8F-1FAC6, U+1FACE-1FADC, U+1FADF-1FAE9, U+1FAF0-1FAF8, U+1FB00-1FBFF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("a6d96147-480b-432f-9ca3-561a3e90535f") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("752f9e3f-3a85-4208-bbac-6efaa981e342") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* hebrew */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("a3ad0da4-0669-4fe0-a58d-f98e8cd7dfbd") format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+/* math */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("6cd97b5b-5a54-4e0e-b6b3-3f4c5672a133") format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-208E, U+2090-209C, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("edd5c402-3439-4d74-8395-210fe5b0e49e") format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AD, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F7FF, U+1F800-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FA89, U+1FA8F-1FAC6, U+1FACE-1FADC, U+1FADF-1FAE9, U+1FAF0-1FAF8, U+1FB00-1FBFF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("a6d96147-480b-432f-9ca3-561a3e90535f") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("752f9e3f-3a85-4208-bbac-6efaa981e342") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* hebrew */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("a3ad0da4-0669-4fe0-a58d-f98e8cd7dfbd") format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+/* math */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("6cd97b5b-5a54-4e0e-b6b3-3f4c5672a133") format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-208E, U+2090-209C, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("edd5c402-3439-4d74-8395-210fe5b0e49e") format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AD, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F7FF, U+1F800-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FA89, U+1FA8F-1FAC6, U+1FACE-1FADC, U+1FADF-1FAE9, U+1FAF0-1FAF8, U+1FB00-1FBFF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("a6d96147-480b-432f-9ca3-561a3e90535f") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("752f9e3f-3a85-4208-bbac-6efaa981e342") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* hebrew */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("a3ad0da4-0669-4fe0-a58d-f98e8cd7dfbd") format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+/* math */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("6cd97b5b-5a54-4e0e-b6b3-3f4c5672a133") format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-208E, U+2090-209C, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("edd5c402-3439-4d74-8395-210fe5b0e49e") format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AD, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F7FF, U+1F800-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FA89, U+1FA8F-1FAC6, U+1FACE-1FADC, U+1FADF-1FAE9, U+1FAF0-1FAF8, U+1FB00-1FBFF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("a6d96147-480b-432f-9ca3-561a3e90535f") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Heebo';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("752f9e3f-3a85-4208-bbac-6efaa981e342") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+  :root{
+    --green: #5a8a3c;
+    --green-brand: #6dba23;
+    --green-deep: #3f6328;
+    --green-tint: #eef3e7;
+    --green-line: #cfdfbb;
+    --charcoal: #1f2e26;
+    --ink: #1a1a1a;
+    --mid: #5a5a5a;
+    --soft: #8a8a8a;
+    --hair: #e7e7e3;
+    --paper: #fbfaf6;
+    --white: #ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--charcoal);font-family:'Heebo',sans-serif;direction:rtl;-webkit-font-smoothing:antialiased}
+  body{padding:64px 24px 96px}
+
+  /* ─── LANGUAGE SWITCHER ─── */
+  .lang{
+    position:fixed;top:20px;left:20px;z-index:10;
+    display:flex;background:var(--white);border:1px solid var(--hair);
+    border-radius:99px;padding:4px;
+    box-shadow:0 4px 16px rgba(0,0,0,.05)
+  }
+  .lang a{
+    font-size:12px;font-weight:700;letter-spacing:.05em;
+    padding:6px 14px;border-radius:99px;
+    color:var(--mid);text-decoration:none;transition:.15s
+  }
+  .lang a.active{background:var(--green);color:#fff}
+  .lang a:not(.active):hover{color:var(--ink)}
+  @media (max-width:560px){.lang{top:12px;left:12px}}
+
+  /* ─────────  HEADER  ───────── */
+  .wrap{max-width:1080px;margin:0 auto}
+  .header{
+    border-bottom:1px solid var(--hair);
+    padding-bottom:36px;margin-bottom:48px;
+    display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:end
+  }
+  .brand{
+    display:flex;flex-direction:column;align-items:flex-start;gap:14px;
+    border-left:1px solid var(--hair);padding-left:40px
+  }
+  .brand img{width:140px;height:auto;display:block}
+  .brand-tag{
+    font-size:11px;font-weight:700;letter-spacing:.16em;
+    color:var(--green-brand);text-transform:uppercase;
+    font-style:italic
+  }
+  .head-main{display:flex;flex-direction:column;gap:18px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:11px;font-weight:700;letter-spacing:.22em;
+    color:var(--green-deep);text-transform:uppercase
+  }
+  .eyebrow::before,.eyebrow::after{content:"";width:32px;height:1px;background:var(--green)}
+  h1{
+    font-size:clamp(30px,4.4vw,52px);font-weight:800;
+    line-height:1.05;color:var(--ink);letter-spacing:-.01em
+  }
+  h1 em{font-style:normal;color:var(--green);font-weight:800}
+  h1 .thin{font-weight:300;color:var(--mid)}
+  .lede{
+    font-size:14.5px;line-height:1.75;color:var(--mid);
+    max-width:520px;text-wrap:pretty
+  }
+  .lede strong{color:var(--charcoal);font-weight:600}
+
+  .meta{
+    margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 28px;
+    font-size:12px;color:var(--soft);
+    grid-column:1/-1;border-top:1px solid var(--hair);padding-top:18px
+  }
+  .meta b{color:var(--charcoal);font-weight:700;margin-left:6px}
+
+  /* ─────────  RAIL + PHASE  ───────── */
+  .rail{position:relative}
+  .rail::before{
+    content:"";position:absolute;right:31px;top:8px;bottom:8px;
+    width:2px;background:var(--green-line)
+  }
+  .phase{position:relative;margin-bottom:14px;padding-right:88px}
+  .num{
+    position:absolute;right:0;top:0;
+    width:64px;height:64px;border-radius:50%;
+    background:var(--white);
+    border:2px solid var(--green);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-weight:800;color:var(--green-deep);
+    box-shadow:0 0 0 6px var(--paper);
+    z-index:2
+  }
+  .num span:first-child{font-size:10px;letter-spacing:.18em;color:var(--soft);font-weight:600;margin-bottom:-2px}
+  .num span:last-child{font-size:24px;line-height:1}
+
+  .card{
+    background:var(--white);
+    border:1px solid var(--hair);
+    border-radius:14px;
+    padding:28px 32px;
+    transition:border-color .2s, box-shadow .2s
+  }
+  .card:hover{border-color:var(--green-line);box-shadow:0 8px 28px rgba(60,80,40,.06)}
+
+  .phead{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    padding-bottom:18px;margin-bottom:20px;
+    border-bottom:1px solid var(--hair)
+  }
+  .ptag{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--green);text-transform:uppercase}
+  .ptitle{font-size:24px;font-weight:800;color:var(--ink);line-height:1.1}
+  .psub{font-size:13px;color:var(--soft);font-weight:400;margin-right:auto;letter-spacing:.04em}
+
+  .body{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start}
+  .body-lead{
+    font-size:13.5px;line-height:1.7;color:var(--mid);
+    border-right:2px solid var(--green);padding-right:14px
+  }
+  .body-lead b{color:var(--charcoal);font-weight:600;display:block;margin-bottom:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;list-style:none}
+  .steps li{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:10px 0;border-top:1px solid var(--hair);
+    font-size:14px;line-height:1.55;color:var(--charcoal);
+    text-wrap:pretty
+  }
+  .steps li:nth-child(1),.steps li:nth-child(2){border-top:none}
+  .steps .k{
+    font-size:11px;font-weight:700;color:var(--green-deep);
+    background:var(--green-tint);
+    padding:3px 8px;border-radius:4px;
+    flex-shrink:0;min-width:30px;text-align:center;
+    line-height:1.5;letter-spacing:.04em
+  }
+  .steps .body-text{flex:1}
+  .steps .pill{
+    display:inline-block;font-size:10.5px;font-weight:700;
+    color:var(--green-deep);background:var(--green-tint);
+    border:1px solid var(--green-line);
+    padding:2px 8px;border-radius:99px;margin-right:6px;
+    vertical-align:1px;letter-spacing:.03em
+  }
+  .steps .pill.warn{
+    color:var(--charcoal);background:#fff;border-color:var(--charcoal)
+  }
+
+  /* ─── solid (key) phase variant ── */
+  .phase.solid .num{background:var(--green);border-color:var(--green);color:#fff}
+  .phase.solid .num span:first-child{color:rgba(255,255,255,.7)}
+  .phase.solid .num span:last-child{color:#fff}
+  .phase.solid .card{background:var(--charcoal);border-color:var(--charcoal);color:#f5f5f0}
+  .phase.solid .ptag{color:var(--green-brand)}
+  .phase.solid .ptitle{color:#fff}
+  .phase.solid .psub{color:#9a9a93}
+  .phase.solid .phead{border-color:rgba(255,255,255,.1)}
+  .phase.solid .body-lead{color:#cfcfc8;border-color:var(--green-brand)}
+  .phase.solid .body-lead b{color:#fff}
+  .phase.solid .steps li{color:#f5f5f0;border-color:rgba(255,255,255,.08)}
+  .phase.solid .steps .k{color:#1a1a1a;background:var(--green-brand)}
+  .phase.solid .steps .pill{color:#1a1a1a;background:var(--green-brand);border-color:var(--green-brand)}
+
+  /* ─────────  CONNECTORS  ───────── */
+  .tick{position:relative;height:24px;margin:0}
+
+  /* ─────────  GATE  ───────── */
+  .gate{position:relative;margin:18px 0}
+  .gate .num{background:var(--charcoal);border-color:var(--charcoal)}
+  .gate .num span{color:#fff !important}
+  .gate-card{
+    background:var(--white);
+    border:1px solid var(--charcoal);
+    border-radius:14px;padding:24px 28px;
+    display:grid;grid-template-columns:1fr 1fr;gap:0
+  }
+  .gate-text{padding-left:28px;border-left:1px solid var(--hair)}
+  .gate-text h3{font-size:20px;font-weight:800;color:var(--ink);margin-bottom:8px}
+  .gate-text p{font-size:13.5px;color:var(--mid);line-height:1.65}
+  .gate-text p strong{color:var(--charcoal);font-weight:700;background:linear-gradient(transparent 60%, var(--green-tint) 60%);padding:0 2px}
+  .gate-choices{padding-right:28px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+  .choice{
+    display:flex;align-items:center;gap:14px;
+    padding:14px 16px;border-radius:10px;
+    border:1px solid var(--hair);background:var(--paper)
+  }
+  .choice.go{border-color:var(--green);background:var(--green-tint)}
+  .choice .mark{
+    width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:800;flex-shrink:0;
+    background:var(--white);border:1.5px solid var(--charcoal);color:var(--charcoal)
+  }
+  .choice.go .mark{background:var(--green);color:#fff;border-color:var(--green)}
+  .choice .lbl{font-weight:700;font-size:14px;color:var(--ink)}
+  .choice .det{font-size:12px;color:var(--soft);margin-top:1px}
+
+  /* ─────────  END  ───────── */
+  .end{position:relative;margin-top:18px}
+  .end .num{background:var(--green-deep);border-color:var(--green-deep)}
+  .end .num span{color:#fff !important}
+  .end-card{
+    background:var(--green);
+    border-radius:14px;padding:32px 36px;color:#fff;
+    display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:center;
+    position:relative;overflow:hidden
+  }
+  .end-card::after{
+    content:"";position:absolute;left:-40px;top:-40px;
+    width:220px;height:220px;border-radius:50%;
+    background:rgba(255,255,255,.06)
+  }
+  .end-card h3{font-size:11px;letter-spacing:.22em;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:10px;text-transform:uppercase}
+  .end-card h2{font-size:30px;font-weight:800;line-height:1.1}
+  .end-card p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.92);text-wrap:pretty}
+  .end-card p strong{color:#fff;font-weight:700}
+  .end-mark{width:64px;height:64px;opacity:.9;filter:brightness(0) invert(1)}
+
+  /* ─────────  GLOSSARY  ───────── */
+  .glossary{
+    margin-top:56px;padding-top:36px;border-top:1px solid var(--hair);
+    display:grid;grid-template-columns:200px 1fr;gap:48px
+  }
+  .glossary h4{font-size:11px;letter-spacing:.2em;color:var(--green-deep);font-weight:700;text-transform:uppercase}
+  .glossary .gnote{font-size:12px;color:var(--soft);margin-top:8px;line-height:1.6}
+  .glist{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 32px}
+  .gitem{font-size:13px;line-height:1.55;color:var(--mid)}
+  .gitem b{display:block;font-weight:700;color:var(--ink);font-size:13px;margin-bottom:2px}
+  .gitem b span{color:var(--green);font-weight:600;font-size:11.5px;letter-spacing:.04em;margin-right:6px}
+
+  /* ─────────  FOOTER  ───────── */
+  .foot{
+    margin-top:48px;padding-top:24px;border-top:1px solid var(--hair);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;
+    font-size:11px;color:var(--soft);letter-spacing:.04em
+  }
+  .foot .foot-mark{display:flex;align-items:center;gap:10px;color:var(--charcoal);font-weight:600;letter-spacing:0}
+  .foot .foot-mark img{width:24px;height:24px}
+  .foot .foot-mark em{font-style:italic;color:var(--green-brand);font-weight:600;font-size:11px;margin-right:4px}
+
+  @media (max-width:820px){
+    .header{grid-template-columns:1fr;gap:24px}
+    .brand{border-left:none;border-top:1px solid var(--hair);padding-left:0;padding-top:24px;flex-direction:row;align-items:center;gap:20px}
+    .brand img{width:110px}
+    .body{grid-template-columns:1fr;gap:18px}
+    .body-lead{border-right:none;border-top:2px solid var(--green);padding-right:0;padding-top:10px}
+    .steps{grid-template-columns:1fr}
+    .gate-card{grid-template-columns:1fr;gap:24px}
+    .gate-text{padding-left:0;border-left:none;padding-bottom:24px;border-bottom:1px solid var(--hair)}
+    .gate-choices{padding-right:0}
+    .end-card{grid-template-columns:1fr;gap:20px;padding:28px}
+    .glossary{grid-template-columns:1fr;gap:24px}
+    .glist{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    body{padding:36px 16px 64px}
+    .phase{padding-right:64px}
+    .rail::before{right:23px}
+    .num{width:48px;height:48px;right:0}
+    .num span:last-child{font-size:18px}
+    .num span:first-child{font-size:9px}
+    .card{padding:20px}
+    .phead{gap:8px}
+    .ptitle{font-size:20px}
+  }
+</style>
+</head>
+<body>
+
+
+
+<!-- ─────────  LANGUAGE SWITCHER  ───────── -->
+<nav class="lang">
+  <a href="he.html" class="active">עברית</a>
+  <a href="index.html">English</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- ─────────  HEADER  ───────── -->
+  <header class="header">
+    <div class="head-main">
+      <div class="eyebrow">מדריך משקיע מתחיל</div>
+      <h1>
+        מפת הדרכים <em>של המשקיע</em>
+        <br><span class="thin">מזיהוי הנכס ועד סיום תקופת הבדק</span>
+      </h1>
+      <p class="lede">
+        תהליך הרכישה של נכס להשקעה בארה״ב נחלק לחמישה שלבים ברורים. 
+        המסמך הזה מסכם את <strong>השיחה של דני</strong> ומציג בדיוק מה קורה בכל שלב, 
+        מי אחראי, ומתי אפשר עדיין לסגת בלי לאבד את הפיקדון.
+      </p>
+    </div>
+    <div class="brand">
+      <img src="264a1627-3287-4e7f-a3e8-bf49677ed33d" alt="SimplyDoIt — Guided Real Estate Investing">
+      <div class="brand-tag">No experience? No problem.</div>
+    </div>
+    <div class="meta">
+      <span><b>5</b>שלבים עיקריים</span>
+      <span><b>7–10</b>ימי בדק טיפוסיים</span>
+      <span><b>1</b>נקודת אל־חזור</span>
+      <span><b>EMD</b>הפיקדון שמתחיל את השעון</span>
+    </div>
+  </header>
+
+  <!-- ─────────  RAIL  ───────── -->
+  <div class="rail">
+
+    <!-- PHASE 1 -->
+    <div class="phase">
+      <div class="num"><span>שלב</span><span>01</span></div>
+      <div class="card">
+        <div class="phead">
+          <span class="ptag">SDI מוביל</span>
+          <h2 class="ptitle">זיהוי הנכס</h2>
+          <span class="psub">Identifying the Property</span>
+        </div>
+        <div class="body">
+          <div class="body-lead">
+            <b>מה קורה כאן</b>
+            הצוות של SDI שולח רשימת נכסים זמינים, ואתם סוקרים אותם — לבד וביחד עם הצוות — עד שמסמנים את הנכס שמתאים.
+          </div>
+          <ul class="steps">
+            <li><span class="k">1.1</span><span class="body-text">קבלת נכסים מ־SDI.</span></li>
+            <li><span class="k">1.2</span><span class="body-text">סקירה אישית של הנכס / הנכסים.</span></li>
+            <li><span class="k">1.3</span><span class="body-text">עיון בניתוח העסקה (<b>Underwriting</b>) שהוכן ע״י SDI. <span class="pill">מספרים</span></span></li>
+            <li><span class="k">1.4</span><span class="body-text">סקירה של הנכס / הנכסים יחד עם SDI ו/או הסוכן.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tick"></div>
+
+    <!-- PHASE 2 -->
+    <div class="phase">
+      <div class="num"><span>שלב</span><span>02</span></div>
+      <div class="card">
+        <div class="phead">
+          <span class="ptag">Under Contract</span>
+          <h2 class="ptitle">הגשת הצעה וחתימה על חוזה</h2>
+          <span class="psub">Offer &amp; Purchase Agreement</span>
+        </div>
+        <div class="body">
+          <div class="body-lead">
+            <b>הרגע הקריטי</b>
+            הסכם הרכישה נחתם, ההצעה מוגשת למוכר, ושני הצדדים מסכימים על המחיר והתנאים.
+          </div>
+          <ul class="steps">
+            <li><span class="k">2.1</span><span class="body-text">סוכן הנדל״ן מכין את הסכם הרכישה (<b>PSA</b>).</span></li>
+            <li><span class="k">2.2</span><span class="body-text">הגשת ההצעה למוכר.</span></li>
+            <li><span class="k">2.3</span><span class="body-text">משא ומתן על מחיר ותנאים, אם נדרש.</span></li>
+            <li><span class="k">2.4</span><span class="body-text">הסכמה של הצדדים על המחיר / התנאים. <span class="pill">תחת חוזה</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tick"></div>
+
+    <!-- PHASE 3 — solid (the heart of the process) -->
+    <div class="phase solid">
+      <div class="num"><span>שלב</span><span>03</span></div>
+      <div class="card">
+        <div class="phead">
+          <span class="ptag">הלב של התהליך · 7–10 ימים</span>
+          <h2 class="ptitle">תקופת הבדק</h2>
+          <span class="psub">Due Diligence — חלון ביטול פתוח</span>
+        </div>
+        <div class="body">
+          <div class="body-lead">
+            <b>חלון ההזדמנות</b>
+            בתקופה הזו אתם עדיין יכולים לסגת מהעסקה בלי לאבד את הפיקדון. פותחים תיק, מזמינים בדיקות, ומאמתים את כל הפרטים.
+          </div>
+          <ul class="steps">
+            <li><span class="k">3.1</span><span class="body-text">פנייה למלווה (<b>Lender</b>). <span class="pill">מימון</span></span></li>
+            <li><span class="k">3.2</span><span class="body-text">הזמנת בדיקה פיזית לנכס (<b>Home Inspection</b>) ופתיחת תיק עם חברת ה־<b>Title &amp; Escrow</b>.</span></li>
+            <li><span class="k">3.3</span><span class="body-text">ביצוע ה־Inspection בפועל. <span class="pill">מידע נוסף בשלב הבא</span></span></li>
+            <li><span class="k">3.4</span><span class="body-text">בדיקת <b>HOA</b> אם רלוונטי: תקנות ודמי ניהול.</span></li>
+            <li><span class="k">3.5</span><span class="body-text">במידה ורלוונטי: עיון בחוזי השכירות הקיימים (<b>Leases</b>) ובדיקת <b>Rent Roll</b> — שוכרים, שכ״ד, ותקיפות.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tick"></div>
+
+    <!-- PHASE 4 -->
+    <div class="phase">
+      <div class="num"><span>שלב</span><span>04</span></div>
+      <div class="card">
+        <div class="phead">
+          <span class="ptag">לפני פקיעת הבדק</span>
+          <h2 class="ptitle">סיכום הבדק וקבלת החלטה</h2>
+          <span class="psub">Go / No-Go Decision</span>
+        </div>
+        <div class="body">
+          <div class="body-lead">
+            <b>הרגע לחתום</b>
+            מרכזים את הממצאים, מבקשים תיקונים אם צריך, ומקבלים אישור מימון סופי לפני שמחליטים.
+          </div>
+          <ul class="steps">
+            <li><span class="k">4.1</span><span class="body-text">ריכוז כל ממצאי הבדיקה לתמונה מלאה.</span></li>
+            <li><span class="k">4.2</span><span class="body-text">בקשת תיקונים / הנחות מהמוכר אם רלוונטי.</span></li>
+            <li><span class="k">4.3</span><span class="body-text">אישור מימון סופי מהבנק / מלווה.</span></li>
+            <li><span class="k">4.4</span><span class="body-text">קבלת החלטה: האם להתקדם לסגירה?</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tick"></div>
+
+    <!-- GATE -->
+    <div class="phase gate">
+      <div class="num"><span></span><span>⚑</span></div>
+      <div class="gate-card">
+        <div class="gate-text">
+          <h3>נקודת ההחלטה — לפני סיום הבדק</h3>
+          <p>
+            זוהי <strong>ההזדמנות האחרונה לסגת מהעסקה בלי קנס</strong>.
+            לאחר פקיעת תקופת הבדק, פיקדון ה־EMD הופך לבלתי חוזר, וממשיכים לשלב הסגירה.
+          </p>
+        </div>
+        <div class="gate-choices">
+          <div class="choice go">
+            <div class="mark">✓</div>
+            <div>
+              <div class="lbl">GO — ממשיכים לסגירה</div>
+              <div class="det">המספרים והבדיקות תקינים. עוברים לשלב 5.</div>
+            </div>
+          </div>
+          <div class="choice">
+            <div class="mark">✕</div>
+            <div>
+              <div class="lbl">NO-GO — מבטלים את החוזה</div>
+              <div class="det">נמצא משהו שלא מתאים. החוזה מבוטל וה־EMD חוזר.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tick"></div>
+
+    <!-- PHASE 5 (NEW) -->
+    <div class="phase">
+      <div class="num"><span>שלב</span><span>05</span></div>
+      <div class="card">
+        <div class="phead">
+          <span class="ptag">EMD בלתי חוזר</span>
+          <h2 class="ptitle">אחרי תקופת הבדק</h2>
+          <span class="psub">Post-Inspection — Toward Closing</span>
+        </div>
+        <div class="body">
+          <div class="body-lead">
+            <b>הסגירה מתקרבת</b>
+            לאחר הסכמה להמשיך, סוגרים את הקצוות המשפטיים, הביטוחיים והניהוליים בדרך למסירת המפתחות.
+          </div>
+          <ul class="steps">
+            <li><span class="k">5.1</span><span class="body-text">חיפוש <b>Title</b>, בדיקת שעבודים ועיקולים.</span></li>
+            <li><span class="k">5.2</span><span class="body-text">קבלת הצעת ביטוח לנכס.</span></li>
+            <li><span class="k">5.3</span><span class="body-text">ביצוע שמאות (<b>Appraisal</b>).</span></li>
+            <li><span class="k">5.4</span><span class="body-text">קבלת הסכם ניהול נכסים מחברת הניהול. <span class="pill">בשיתוף SDI</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tick"></div>
+
+    <!-- END -->
+    <div class="phase end">
+      <div class="num"><span></span><span>★</span></div>
+      <div class="end-card">
+        <img src="af2aa52a-aadc-4a1a-a2d9-bb05c04c7861" alt="" class="end-mark">
+        <div>
+          <h3>סוף מפת הדרכים הזו</h3>
+          <h2>סגירה ומסירת מפתחות</h2>
+          <p style="margin-top:10px">
+            הכנת מסמכי המשכנתה, ביצוע ההעברה, ורישום הנכס על שמכם.
+            <strong>דני וצוות SimplyDoIt</strong> ממשיכים ללוות אתכם עד הסוף — כי <em>No experience? No problem.</em>
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /rail -->
+
+  <!-- ─────────  GLOSSARY  ───────── -->
+  <section class="glossary">
+    <div>
+      <h4>מילון מונחים</h4>
+      <p class="gnote">המונחים שדני הזכירה בשיחה, בקצרה.</p>
+    </div>
+    <div class="glist">
+      <div class="gitem"><b><span>EMD</span>Earnest Money Deposit</b>פיקדון רצינות שמופקד בעת חתימת ההצעה. מסמן למוכר שהקונה רציני, ומפעיל את שעון תקופת הבדק.</div>
+      <div class="gitem"><b><span>PSA</span>Purchase &amp; Sale Agreement</b>הסכם הרכישה המחייב בין הקונה למוכר, שכולל את כל התנאים והמועדים.</div>
+      <div class="gitem"><b><span>DD</span>Due Diligence</b>תקופת הבדק — 7 עד 10 ימים שבהם בודקים את הנכס מכל היבט אפשרי ועדיין אפשר לסגת.</div>
+      <div class="gitem"><b><span>Escrow</span>חשבון נאמנות</b>חשבון מוגן שבו מוחזקים הכספים והמסמכים עד השלמת העסקה.</div>
+      <div class="gitem"><b><span>Title</span>חברת רישום</b>החברה שמוודאת שהבעלות נקייה משעבודים ומבצעת את העברת הרישום.</div>
+      <div class="gitem"><b><span>HOA</span>Homeowners Association</b>ועד הבית האמריקאי — אם הנכס שייך לו, בודקים את התקנות ואת דמי הניהול.</div>
+      <div class="gitem"><b><span>Appraisal</span>שמאות</b>הערכת שווי הנכס על ידי שמאי מוסמך מטעם המלווה, חלק מתהליך אישור המשכנתה.</div>
+      <div class="gitem"><b><span>Rent Roll</span>טבלת שכירויות</b>מסמך המרכז את כל השוכרים בנכס, גובה השכירות ותוקף החוזים.</div>
+    </div>
+  </section>
+
+  <!-- ─────────  FOOTER  ───────── -->
+  <footer class="foot">
+    <div class="foot-mark">
+      <img src="af2aa52a-aadc-4a1a-a2d9-bb05c04c7861" alt="">
+      <span>SimplyDoIt · Guided Real Estate Investing</span>
+      <em>No experience? No problem.</em>
+    </div>
+    <span>בהתבסס על הסבר של דני · גרסה 2.0 · מאי 2026</span>
+  </footer>
+
+</div>
+
+
+</body></html>
